@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DataBroker Pro - Data marketplace premium untuk Malaysia. Crypto, E-Commerce, Property, Jobs, News data.">
+    <title>DataBroker Pro — Premium Data Marketplace Malaysia</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            background: #050510;
+            color: #e0e0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none; z-index: 0;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(5,5,16,0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99,102,241,0.1);
+            padding: 16px 0;
+        }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4em; font-weight: 800; background: linear-gradient(135deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: #8888aa; text-decoration: none; font-size: 0.95em; transition: color 0.2s; }
+        .nav-links a:hover { color: #fff; }
+        .nav-cta { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9em; transition: transform 0.2s, box-shadow 0.2s; }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,102,241,0.4); }
+
+        /* HERO */
+        .hero {
+            padding: 160px 0 100px; text-align: center;
+            background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 60%);
+        }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 50px;
+            background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+            font-size: 0.85em; color: #a78bfa; margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: clamp(2.2em, 5vw, 4em); font-weight: 800; line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #6366f1, #a78bfa, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.2em; color: #8888aa; max-width: 600px; margin: 0 auto 40px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+            padding: 16px 36px; border-radius: 12px; text-decoration: none; font-weight: 700;
+            font-size: 1.05em; transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
+        .btn-secondary {
+            background: rgba(99,102,241,0.1); color: #a78bfa;
+            padding: 16px 36px; border-radius: 12px; text-decoration: none; font-weight: 600;
+            font-size: 1.05em; border: 1px solid rgba(99,102,241,0.3);
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(99,102,241,0.2); }
+
+        /* STATS */
+        .stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px; padding: 60px 0; border-top: 1px solid rgba(99,102,241,0.1);
+            border-bottom: 1px solid rgba(99,102,241,0.1);
+        }
+        .stat { text-align: center; }
+        .stat .number { font-size: 2.5em; font-weight: 800; background: linear-gradient(135deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat .label { color: #6666aa; font-size: 0.95em; margin-top: 4px; }
+
+        /* SECTION */
+        .section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2em; font-weight: 800; margin-bottom: 12px; }
+        .section-title p { color: #6666aa; font-size: 1.1em; }
+
+        /* PRODUCTS GRID */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .product-card {
+            background: rgba(15,15,35,0.8); border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 20px; padding: 36px; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .product-card:hover { transform: translateY(-4px); border-color: rgba(99,102,241,0.4); box-shadow: 0 12px 40px rgba(99,102,241,0.15); }
+        .product-card.featured {
+            border-color: rgba(99,102,241,0.5);
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.05));
+        }
+        .product-card.featured::before {
+            content: "POPULAR"; position: absolute; top: 16px; right: -28px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+            padding: 4px 40px; font-size: 0.7em; font-weight: 700; transform: rotate(45deg);
+        }
+        .product-icon { font-size: 2.5em; margin-bottom: 16px; }
+        .product-card h3 { font-size: 1.4em; font-weight: 700; margin-bottom: 8px; }
+        .product-card .desc { color: #6666aa; font-size: 0.9em; margin-bottom: 20px; }
+        .product-card ul { list-style: none; margin-bottom: 24px; }
+        .product-card li { padding: 6px 0; color: #9999bb; font-size: 0.95em; }
+        .product-card li::before { content: "✓ "; color: #6366f1; font-weight: 700; }
+        .product-card .price { font-size: 2em; font-weight: 800; color: #fff; }
+        .product-card .price small { font-size: 0.45em; color: #6666aa; font-weight: 400; }
+        .product-card .btn-card {
+            display: block; width: 100%; text-align: center; padding: 14px;
+            background: rgba(99,102,241,0.15); color: #a78bfa; border-radius: 12px;
+            text-decoration: none; font-weight: 600; margin-top: 20px;
+            border: 1px solid rgba(99,102,241,0.2); transition: background 0.2s;
+        }
+        .product-card .btn-card:hover { background: rgba(99,102,241,0.25); }
+        .product-card.featured .btn-card {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff;
+            border: none;
+        }
+
+        /* HOW IT WORKS */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+        .step { text-align: center; padding: 32px; }
+        .step-num {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5em; font-weight: 800; margin: 0 auto 20px;
+        }
+        .step h3 { margin-bottom: 8px; font-size: 1.2em; }
+        .step p { color: #6666aa; font-size: 0.95em; }
+
+        /* TESTIMONIALS */
+        .testimonials { background: rgba(99,102,241,0.03); border-top: 1px solid rgba(99,102,241,0.1); border-bottom: 1px solid rgba(99,102,241,0.1); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .testimonial {
+            background: rgba(15,15,35,0.8); border: 1px solid rgba(99,102,241,0.1);
+            border-radius: 16px; padding: 28px;
+        }
+        .testimonial .stars { color: #fbbf24; margin-bottom: 12px; font-size: 1.1em; }
+        .testimonial .text { color: #9999bb; font-style: italic; margin-bottom: 16px; line-height: 1.7; }
+        .testimonial .author { font-weight: 600; }
+        .testimonial .role { color: #6666aa; font-size: 0.85em; }
+
+        /* FAQ */
+        .faq-list { max-width: 700px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid rgba(99,102,241,0.1); }
+        .faq-q {
+            padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.05em;
+        }
+        .faq-q::after { content: "+"; font-size: 1.5em; color: #6366f1; transition: transform 0.2s; }
+        .faq-item.open .faq-q::after { content: "−"; }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s; color: #6666aa; line-height: 1.7; }
+        .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+        /* CTA */
+        .cta-section {
+            text-align: center; padding: 100px 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(99,102,241,0.1) 0%, transparent 60%);
+        }
+        .cta-section h2 { font-size: 2.5em; font-weight: 800; margin-bottom: 16px; }
+        .cta-section p { color: #6666aa; font-size: 1.1em; margin-bottom: 32px; }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; }
+        .contact-card {
+            background: rgba(15,15,35,0.8); border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 16px; padding: 28px; text-align: center;
+        }
+        .contact-card .icon { font-size: 2em; margin-bottom: 12px; }
+        .contact-card h4 { margin-bottom: 8px; }
+        .contact-card a { color: #a78bfa; text-decoration: none; }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 0 30px; text-align: center;
+            border-top: 1px solid rgba(99,102,241,0.1); color: #444466; font-size: 0.9em;
+        }
+        footer .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+        footer a { color: #6666aa; text-decoration: none; }
+        footer a:hover { color: #a78bfa; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container">
+            <div class="logo">📊 DataBroker Pro</div>
+            <ul class="nav-links">
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#cara">Cara Kerja</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#hubungi">Hubungi</a></li>
+            </ul>
+            <a href="#order" class="nav-cta">Dapatkan Data</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🇲🇾 Data Marketplace #1 Malaysia</div>
+            <h1>Market Intelligence<br><span>Dalam Genggaman Anda</span></h1>
+            <p>Platform data marketplace premium untuk crypto, e-commerce, property, jobs & news. Update setiap 6 jam, terus ke email atau dashboard anda.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Lihat Data Products →</a>
+                <a href="#order" class="btn-secondary">Free Sample</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <div class="number">100+</div>
+                <div class="label">Crypto Coins</div>
+            </div>
+            <div class="stat">
+                <div class="number">200+</div>
+                <div class="label">Products Tracked</div>
+            </div>
+            <div class="stat">
+                <div class="number">6h</div>
+                <div class="label">Update Cycle</div>
+            </div>
+            <div class="stat">
+                <div class="number">99.9%</div>
+                <div class="label">Uptime</div>
+            </div>
+            <div class="stat">
+                <div class="number">5</div>
+                <div class="label">Data Sources</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Data Products</h2>
+                <p>Pilih data yang business anda perlukan</p>
+            </div>
+            <div class="products-grid">
+                <!-- Crypto -->
+                <div class="product-card">
+                    <div class="product-icon">🪙</div>
+                    <h3>Cryptocurrency Data</h3>
+                    <p class="desc">100+ coins real-time dari CoinGecko API</p>
+                    <ul>
+                        <li>Price, market cap & volume</li>
+                        <li>24h & 7d price changes</li>
+                        <li>Historical data (90 hari)</li>
+                        <li>Format: CSV + JSON + API</li>
+                        <li>Update: Setiap 6 jam</li>
+                    </ul>
+                    <div class="price">RM150 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">Order Sekarang</a>
+                </div>
+
+                <!-- E-Commerce -->
+                <div class="product-card">
+                    <div class="product-icon">🛒</div>
+                    <h3>E-Commerce Data</h3>
+                    <p class="desc">Trend & pricing data dari Shopee & Lazada</p>
+                    <ul>
+                        <li>200+ products tracked daily</li>
+                        <li>Shopee & Lazada pricing</li>
+                        <li>Demand score per kategori</li>
+                        <li>Competitor price analysis</li>
+                        <li>Format: CSV + JSON</li>
+                    </ul>
+                    <div class="price">RM250 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">Order Sekarang</a>
+                </div>
+
+                <!-- Property -->
+                <div class="product-card">
+                    <div class="product-icon">🏠</div>
+                    <h3>Property Market Data</h3>
+                    <p class="desc">Data hartanah dari seluruh Malaysia</p>
+                    <ul>
+                        <li>6 states utama</li>
+                        <li>Price per sqft trends</li>
+                        <li>Rental yields analysis</li>
+                        <li>Demand scores & inventory</li>
+                        <li>Update: Bulanan</li>
+                    </ul>
+                    <div class="price">RM200 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">Order Sekarang</a>
+                </div>
+
+                <!-- Jobs -->
+                <div class="product-card">
+                    <div class="product-icon">💼</div>
+                    <h3>Job Market Data</h3>
+                    <p class="desc">Salary trends & job demand di Malaysia</p>
+                    <ul>
+                        <li>Salary ranges by role</li>
+                        <li>Job posting volume</li>
+                        <li>In-demand skills</li>
+                        <li>Industry breakdown</li>
+                        <li>Update: Mingguan</li>
+                    </ul>
+                    <div class="price">RM150 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">Order Sekarang</a>
+                </div>
+
+                <!-- Exchange Rates -->
+                <div class="product-card">
+                    <div class="product-icon">💱</div>
+                    <h3>Exchange Rates</h3>
+                    <p class="desc">166+ currencies dari Open Exchange Rates</p>
+                    <ul>
+                        <li>166+ currencies real-time</li>
+                        <li>Multiple base currencies</li>
+                        <li>Historical rates (1 tahun)</li>
+                        <li>Real-time API endpoint</li>
+                        <li>Update: Setiap jam</li>
+                    </ul>
+                    <div class="price">RM100 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">Order Sekarang</a>
+                </div>
+
+                <!-- ALL DATA BUNDLE -->
+                <div class="product-card featured">
+                    <div class="product-icon">📊</div>
+                    <h3>ALL DATA — Complete Bundle</h3>
+                    <p class="desc">Semua data, satu subscription</p>
+                    <ul>
+                        <li>Crypto + E-Commerce + Property</li>
+                        <li>Jobs Market + Exchange Rates</li>
+                        <li>Full API access</li>
+                        <li>Priority support 24/7</li>
+                        <li><strong>Jimat RM350/bulan!</strong></li>
+                    </ul>
+                    <div class="price">RM500 <small>/bulan</small></div>
+                    <a href="#order" class="btn-card">🔥 ORDER BEST VALUE</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="cara" class="section" style="background: rgba(99,102,241,0.02);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cara Kerja</h2>
+                <p>3 langkah mudah untuk mula</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Pilih Data</h3>
+                    <p>Pilih product atau bundle yang anda perlukan dari katalog kami</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Bayar</h3>
+                    <p>Transfer via DuitNow atau bank transfer. Confirm dalam 30 minit</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Terima Data</h3>
+                    <p>Data terus dihantar ke email atau dashboard anda setiap 6 jam</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Pelanggan</h2>
+                <p>Dipercayai oleh traders, sellers & analysts</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="text">"Crypto data ni sangat useful untuk trading strategy saya. Update cepat, harga tepat. Highly recommended!"</p>
+                    <div class="author">Azman R.</div>
+                    <div class="role">Crypto Trader, KL</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="text">"E-commerce data help saya identify winning products untuk Shopee saya. ROI naik 3x sejak guna DataBroker!"</p>
+                    <div class="author">Sarah L.</div>
+                    <div class="role">Shopee Seller, PJ</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="text">"Bundle complete memang best. Property + job market data sangat berguna untuk investment analysis saya."</p>
+                    <div class="author">Faris M.</div>
+                    <div class="role">Property Investor, Penang</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Soalan Lazim</h2>
+                <p>Jawapan untuk pertanyaan biasa</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q">Bagaimana saya dapat sample data percuma?</div>
+                    <div class="faq-a">Klik "Free Sample" di atas atau hubungi kami melalui WhatsApp. Kami akan hantar sample data 7 hari percuma tanpa sebarang komitmen.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Format data yang tersedia?</div>
+                    <div class="faq-a">CSV (Excel-compatible), JSON (API-ready), dan direct API endpoint untuk subscriber. Semua data include documentation lengkap.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Boleh cancel subscription bila-bila masa?</div>
+                    <div class="faq-a">Ya, anda boleh cancel subscription pada bila-bila masa. Data akan terus diakses sehingga tamat billing cycle.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Kaedah pembayaran apa yang diterima?</div>
+                    <div class="faq-a">Kami terima DuitNow, Bank Transfer (FPX), dan akan support Stripe dalam masa terdekat. Untuk yearly plan, invoice dengan CPT tersedia.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Adaklah ada yearly discount?</div>
+                    <div class="faq-a">Ya! Yearly plan dapat 40% diskaun. Contoh: Bundle ALL DATA yearly = RM2,400/tahun (jimat RM3,600 berbanding monthly).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER / CTA -->
+    <section id="order" class="section cta-section">
+        <div class="container">
+            <h2>Boleh Mulai Sekarang</h2>
+            <p>Daftar untuk free sample 7 hari atau subscribe terus</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/60123456789?text=Saya%20berminat%20dengan%20DataBroker%20Pro" class="btn-primary">📱 WhatsApp Kami</a>
+                <a href="mailto:contact@databroker.my?subject=DataBroker%20Pro%20Inquiry" class="btn-secondary">📧 Email Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="hubungi" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Kami sedia bantu 7 hari seminggu</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="icon">📱</div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/60123456789">+60 12-345 6789</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:contact@databroker.my">contact@databroker.my</a></p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">💬</div>
+                    <h4>Telegram</h4>
+                    <p><a href="https://t.me/databrokerMY">@databrokerMY</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#products">Produk</a>
+                <a href="#cara">Cara Kerja</a>
+                <a href="#faq">FAQ</a>
+                <a href="#hubungi">Hubungi</a>
+            </div>
+            <p>© 2026 DataBroker Pro. All data sourced from public APIs. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 0.85em;">Powered by HP ZGX Nano AI Station + NVIDIA GB10</p>
+        </div>
+    </footer>
+
+    <!-- FAQ Toggle -->
+    <script>
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                q.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
